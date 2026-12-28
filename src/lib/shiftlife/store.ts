@@ -436,7 +436,26 @@ export const useAppStore = create<Store>()(
           weights: [...s.weights.filter((w) => w.date !== date), { id: uid("wt"), date, kg }],
         })),
       markNotified: (key, at) => set((s) => ({ lastNotified: { ...s.lastNotified, [key]: at } })),
-      replaceState: (state) => set({ ...healAttendanceRecords({ ...get(), ...state, holidays: mergeSeedHolidays(state.holidays ?? []) } as Store), hydrateDone: true, topics: mergeTopics(state.topics) }),
+      replaceState: (state) =>
+        set((cur) => {
+          // Old backups predate newer settings keys (e.g. settings.updates):
+          // deep-merge settings/shift like hydration does, or screens that read
+          // the new keys crash right after restore.
+          const merged = {
+            ...cur,
+            ...state,
+            settings: {
+              ...cur.settings,
+              ...state.settings,
+              reminders: { ...cur.settings.reminders, ...state.settings?.reminders },
+              updates: { ...cur.settings.updates, ...state.settings?.updates },
+            },
+            shift: { ...cur.shift, ...state.shift },
+            sundayJob: { ...cur.sundayJob, ...state.sundayJob },
+            holidays: mergeSeedHolidays(state.holidays ?? []),
+          } as Store;
+          return { ...healAttendanceRecords(merged), hydrateDone: true, topics: mergeTopics(state.topics) };
+        }),
       resetScheduleSettings: () => {
         const d = defaultShiftSettings();
         const u = defaultUserSettings();

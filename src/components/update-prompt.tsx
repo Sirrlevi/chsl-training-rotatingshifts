@@ -55,7 +55,7 @@ export function UpdatePrompt() {
     started.current = true;
     void (async () => {
       const st = useAppStore.getState();
-      const prefs = st.settings.updates;
+      const prefs = st.settings.updates ?? { autoCheck: true, autoDownload: true, lastCheckedAt: "", lastNotifiedTag: "" };
       if (!prefs.autoCheck) return;
       const last = Date.parse(prefs.lastCheckedAt || "");
       if (Number.isFinite(last) && Date.now() - last < CHECK_EVERY_MS) return;

@@ -247,10 +247,11 @@ function SettingsPage() {
           <input
             ref={fileRef}
             type="file"
-            accept="application/json"
+            accept="application/json,.json,text/plain,*/*"
             className="hidden"
             onChange={async (e) => {
               const file = e.target.files?.[0];
+              e.target.value = ""; // allow re-picking the same file after a failed restore
               if (!file) return;
               try {
                 const text = await file.text();
@@ -402,7 +403,7 @@ function AttendanceRuleCard() {
 
 function AppUpdatesCard() {
   const state = useAppStore();
-  const prefs = state.settings.updates;
+  const prefs = state.settings.updates ?? { autoCheck: true, autoDownload: true, lastCheckedAt: "", lastNotifiedTag: "" };
   const [version, setVersion] = useState<{ versionCode: number; versionName: string } | null>(null);
   const [release, setRelease] = useState<ReleaseInfo | null>(null);
   const [status, setStatus] = useState<string>("");
