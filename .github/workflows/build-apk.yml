@@ -45,10 +45,7 @@ jobs:
       - name: Build APK
         run: bash ci/build-apk.sh
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ShiftLife-apk
-          path: ShiftLife.apk
+    
 
       # The app's auto-updater reads this release: tag apk-<run_number> must
       # match the APK versionCode (both are the run number — see
