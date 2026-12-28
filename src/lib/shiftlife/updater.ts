@@ -15,7 +15,7 @@ export { UPDATE_REPO, type ReleaseInfo } from "./updater-core.ts";
  *  2. The app checks the repo's latest release on launch (throttled) and from
  *     Settings → App updates. If the release number is higher than the
  *     installed versionCode, it shows a notification + an in-app prompt.
- *  3. Downloading uses Android's DownloadManager (native plugin below, injected
+ *  3. Downloading streams the APK directly in the native plugin (injected
  *     at build time by scripts/patch-android.mjs). Installing always needs the
  *     user's tap on Android's own installer screen — Android does not allow
  *     silent installs for sideloaded apps, and this app does not pretend to.
@@ -101,13 +101,14 @@ export async function checkForUpdate(
 }
 
 /* ------------------------------------------------------------------ */
-/* Download + install (Android DownloadManager via native plugin)      */
+/* Download + install (native plugin, direct stream — see patch script) */
 /* ------------------------------------------------------------------ */
 
 export interface StoredDownload {
   downloadId: number;
   tag: string;
   versionCode: number;
+  startedAt?: number;
 }
 
 export function storedDownload(): StoredDownload | null {
@@ -141,7 +142,7 @@ export async function startUpdateDownload(release: ReleaseInfo): Promise<number>
     url: release.apkUrl,
     fileName: `ShiftLife-${release.versionCode}.apk`,
   });
-  rememberDownload({ downloadId, tag: release.tag, versionCode: release.versionCode });
+  rememberDownload({ downloadId, tag: release.tag, versionCode: release.versionCode, startedAt: Date.now() });
   return downloadId;
 }
 
@@ -160,8 +161,15 @@ export async function updateDownloadState(): Promise<{
         : s.bytesTotal > 0
           ? Math.min(1, s.bytesDownloaded / s.bytesTotal)
           : 0;
-    if (s.state === "failed" || s.state === "unknown") rememberDownload(null);
-    return { download, state: s.state, progress };
+    // A download stuck at 0 bytes for 2 minutes is dead (old DownloadManager
+    // builds sat at 0% on GitHub's redirect) — clear it so the user can retry.
+    const stuck =
+      (s.state === "pending" || s.state === "running" || s.state === "paused") &&
+      s.bytesDownloaded === 0 &&
+      download.startedAt !== undefined &&
+      Date.now() - download.startedAt > 120_000;
+    if (s.state === "failed" || s.state === "unknown" || stuck) rememberDownload(null);
+    return { download, state: stuck ? "failed" : s.state, progress };
   } catch {
     return null;
   }
