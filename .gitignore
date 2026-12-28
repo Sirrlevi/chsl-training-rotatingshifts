@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-mobile/
+android/
+.output/
+.nitro/
+.vercel/
+.tanstack/
+.grok/
+.node_modules.lock
+*.log
+.DS_Store

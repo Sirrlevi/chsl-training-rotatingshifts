@@ -1,0 +1,15 @@
+{
+  "appId": "com.shiftlife.app",
+  "appName": "ShiftLife",
+  "webDir": "dist-mobile",
+  "backgroundColor": "#0c0d0c",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_shiftlife",
+      "iconColor": "#3f5c45"
+    }
+  }
+}

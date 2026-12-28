@@ -1,0 +1,336 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f3f1ea;
+  --foreground: #161715;
+  --card: #faf8f2;
+  --card-foreground: #161715;
+  --muted: #e7e4db;
+  --muted-foreground: #5e615b;
+  --border: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --border-strong: color-mix(in oklab, var(--foreground) 22%, transparent);
+  --primary: #161715;
+  --primary-foreground: #f3f1ea;
+  --secondary: #e7e4db;
+  --secondary-foreground: #161715;
+  --accent: #dfe3dc;
+  --accent-foreground: #161715;
+  --destructive: #8f3d32;
+  --destructive-foreground: #f3f1ea;
+  --ring: #161715;
+  --input: color-mix(in oklab, var(--foreground) 14%, transparent);
+  --shift-a: #6a5a3d;
+  --shift-b: #3f5c45;
+  --shift-c: #3d4c5c;
+  --ok: #3f5c45;
+  --warn: #8a5a22;
+  --shadow-border: 0 0 0 1px rgba(22, 23, 21, 0.08), 0 1px 2px -1px rgba(22, 23, 21, 0.06);
+  --shadow-border-hover: 0 0 0 1px rgba(22, 23, 21, 0.12), 0 1px 2px -1px rgba(22, 23, 21, 0.08);
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --font-display: "Fraunces", "Times New Roman", serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --motion-quick: 150ms;
+  --motion-fast: 250ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  --background: #0c0d0c;
+  --foreground: #eceae4;
+  --card: #141614;
+  --card-foreground: #eceae4;
+  --muted: #1c1e1c;
+  --muted-foreground: #9aa094;
+  --border: color-mix(in oklab, var(--foreground) 12%, transparent);
+  --border-strong: color-mix(in oklab, var(--foreground) 22%, transparent);
+  --primary: #eceae4;
+  --primary-foreground: #0c0d0c;
+  --secondary: #1c1e1c;
+  --secondary-foreground: #eceae4;
+  --accent: #222522;
+  --accent-foreground: #eceae4;
+  --destructive: #c45c4a;
+  --destructive-foreground: #0c0d0c;
+  --ring: #eceae4;
+  --input: color-mix(in oklab, var(--foreground) 16%, transparent);
+  --shift-a: #c4b08a;
+  --shift-b: #8eae96;
+  --shift-c: #8aa0b5;
+  --ok: #8eae96;
+  --warn: #c4a06a;
+  --shadow-border: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-border-hover: 0 0 0 1px rgba(255, 255, 255, 0.13);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-shift-a: var(--shift-a);
+  --color-shift-b: var(--shift-b);
+  --color-shift-c: var(--shift-c);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.03em;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  * {
+    border-color: var(--border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.timesheet {
+  box-shadow: var(--shadow-border);
+  transition: box-shadow var(--motion-quick) var(--ease-out);
+}
+.timesheet:hover {
+  box-shadow: var(--shadow-border-hover);
+}
+
+.stamp {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 40, "WONK" 0.7;
+}
+
+.safe-bottom {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+/* ShiftLife product surface: compact, calm, mobile-first. */
+@layer base {
+  input, select, textarea, button { -webkit-tap-highlight-color: transparent; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+
+@layer utilities {
+  .eyebrow { @apply text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground; }
+  .section-card { @apply rounded-2xl border border-border bg-card p-4; box-shadow: var(--shadow-border); }
+  .metric-card { @apply rounded-2xl border border-border bg-card px-3 py-3; box-shadow: var(--shadow-border); }
+  .salary-number { @apply font-display text-5xl tracking-tight tabular-nums; }
+  .status-success { background: color-mix(in oklab, #3f8f63 14%, transparent); color: #65b986; }
+  .status-warning { background: color-mix(in oklab, #b98235 15%, transparent); color: #d6a25e; }
+  .status-danger { background: color-mix(in oklab, #b34c45 15%, transparent); color: #e27c73; }
+  .status-info { background: color-mix(in oklab, #4f7da7 15%, transparent); color: #83afd8; }
+  .status-holiday { background: color-mix(in oklab, #825ab1 15%, transparent); color: #b995dc; }
+  .status-off { background: color-mix(in oklab, #777c79 12%, transparent); color: #a6aaa7; }
+  .status-manual { background: color-mix(in oklab, #6e78a5 15%, transparent); color: #a6b0e0; }
+}
+
+.date-row {
+  @apply flex w-full items-center gap-3 rounded-2xl border border-border bg-card px-3 py-3 text-left transition-[transform,background-color,border-color] duration-150;
+  box-shadow: var(--shadow-border);
+}
+.date-row:hover { background: color-mix(in oklab, var(--card) 88%, var(--muted)); }
+.date-row:active { transform: scale(0.995); }
+.date-row-locked { opacity: 0.72; cursor: not-allowed; }
+.date-row-date { @apply flex w-12 shrink-0 flex-col items-center justify-center rounded-xl bg-muted py-2; }
+.date-row-date strong { @apply font-mono text-lg tabular-nums; }
+.date-row-date span { @apply text-[9px] uppercase text-muted-foreground; }
+
+.salary-hero { border-color: color-mix(in oklab, var(--foreground) 18%, var(--border)); }
+
+@media (max-width: 420px) {
+  .salary-number { font-size: 2.6rem; }
+}
+
+/* ============================================================
+   Calendar v2 — roster + attendance layers
+   Tones are CSS variables so light/dark themes both stay readable.
+   ============================================================ */
+:root {
+  --c-present: #2f9e5b; --c-half: #e08a1e; --c-absent: #d64545; --c-leave: #3b9be8;
+  --c-missing: #d9731a; --c-unmarked: #8a8f87;
+  --c-national: #2a52be; --c-gazetted: #0e9aa7; --c-optional: #c9a21f; --c-company: #e0529c; --c-custom: #9b51e0; --c-working-override: #6b7280;
+  --c-sunday-off: #7a7f78; --c-weekly-off: #4f86b8; --c-sunday-job: #d4902a; --c-planned-leave: #3b9be8;
+  --c-work: #7a7f78; --c-shift-a: #b08a3c; --c-shift-b: #3f8a5f; --c-shift-c: #4f6f8f;
+}
+.dark {
+  --c-present: #4fc27d; --c-half: #f0a244; --c-absent: #ef6a6a; --c-leave: #62b4f2;
+  --c-missing: #f0904a; --c-unmarked: #9aa094;
+  --c-national: #6f8ff0; --c-gazetted: #3cc4d0; --c-optional: #e3c14a; --c-company: #f27db8; --c-custom: #bb82f0; --c-working-override: #a0a6b0;
+  --c-sunday-off: #9aa094; --c-weekly-off: #7fb0dc; --c-sunday-job: #f0b24d; --c-planned-leave: #62b4f2;
+  --c-work: #9aa094; --c-shift-a: #d6b873; --c-shift-b: #7fc79c; --c-shift-c: #86a9cc;
+}
+
+.cal-shell { box-shadow: var(--shadow-border); border-radius: var(--radius-xl); background: var(--card); border: 1px solid var(--border); }
+.cal-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px; border-radius: 999px; background: var(--muted); }
+.cal-mode button { border-radius: 999px; padding: 0.5rem 0.75rem; font-size: 0.8rem; font-weight: 600; color: var(--muted-foreground); transition: background var(--motion-quick) var(--ease-out), color var(--motion-quick) var(--ease-out), box-shadow var(--motion-quick) var(--ease-out); }
+.cal-mode button[aria-pressed="true"] { background: var(--card); color: var(--foreground); box-shadow: var(--shadow-border); }
+
+.cal-dow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-bottom: 6px; text-align: center; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-foreground); }
+.cal-dow span[data-sunday="true"] { color: var(--c-absent); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; touch-action: pan-y; }
+.cal-grid[data-dir="next"] { animation: cal-in-next 260ms var(--ease-out); }
+.cal-grid[data-dir="prev"] { animation: cal-in-prev 260ms var(--ease-out); }
+@keyframes cal-in-next { from { opacity: 0; transform: translateX(18px); } to { opacity: 1; transform: none; } }
+@keyframes cal-in-prev { from { opacity: 0; transform: translateX(-18px); } to { opacity: 1; transform: none; } }
+
+.cal-cell {
+  --tone: var(--c-work);
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 2px;
+  aspect-ratio: 1 / 1.42; min-height: 3.9rem; padding: 0.28rem 0.3rem 0.3rem; overflow: hidden; text-align: left;
+  border-radius: 0.8rem; border: 1px solid color-mix(in oklab, var(--tone) 26%, var(--border));
+  background: color-mix(in oklab, var(--tone) 14%, var(--card));
+  transition: transform 150ms var(--ease-out), box-shadow 150ms var(--ease-out), background 150ms var(--ease-out);
+}
+.cal-cell:not([disabled]):active { transform: scale(0.94); }
+.cal-cell[data-style="plain"] { background: var(--card); border-color: var(--border); }
+.cal-cell[data-style="solid"] { background: color-mix(in oklab, var(--tone) 20%, var(--card)); border-color: color-mix(in oklab, var(--tone) 45%, var(--border)); }
+.cal-cell[data-style="hatch"] {
+  background-color: color-mix(in oklab, var(--tone) 6%, var(--card));
+  background-image: repeating-linear-gradient(135deg, color-mix(in oklab, var(--tone) 26%, transparent) 0 1.5px, transparent 1.5px 6px);
+  border-color: color-mix(in oklab, var(--tone) 24%, var(--border));
+}
+.cal-cell[data-style="dashed"] {
+  border-style: dashed; border-width: 1.5px; border-color: color-mix(in oklab, var(--tone) 60%, var(--border));
+  background-color: color-mix(in oklab, var(--tone) 5%, var(--card));
+  background-image: repeating-linear-gradient(135deg, color-mix(in oklab, var(--tone) 14%, transparent) 0 2px, transparent 2px 7px);
+}
+.cal-cell[data-locked="true"] { cursor: not-allowed; }
+.cal-cell[data-locked="true"] .cal-num { opacity: 0.55; }
+.cal-cell[data-outside="true"] { opacity: 0.28; background: transparent; border-color: transparent; background-image: none; pointer-events: none; }
+.cal-cell[data-selected="true"] { box-shadow: 0 0 0 2px var(--foreground), 0 6px 14px -8px color-mix(in oklab, var(--foreground) 55%, transparent); transform: translateY(-1px); z-index: 1; }
+.cal-cell[data-today="true"] { border-color: var(--foreground); }
+
+.cal-top { display: flex; align-items: center; justify-content: space-between; gap: 2px; min-height: 1.3rem; }
+.cal-num { display: inline-flex; align-items: center; justify-content: center; min-width: 1.3rem; height: 1.3rem; padding: 0 0.15rem; border-radius: 999px; font-size: 0.82rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.cal-cell[data-today="true"] .cal-num { background: var(--foreground); color: var(--background); }
+.cal-cell[data-sunday="true"] .cal-num { color: var(--c-absent); }
+.cal-cell[data-sunday="true"][data-today="true"] .cal-num { color: var(--background); }
+.cal-mid { display: flex; align-items: center; min-height: 1.2rem; }
+.cal-bottom { display: flex; align-items: center; min-height: 0.95rem; }
+.cal-caption { font-size: 7.5px; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; color: color-mix(in oklab, var(--tone) 80%, var(--foreground)); line-height: 1; white-space: nowrap; }
+
+.cal-badge { --tone: var(--c-work); display: inline-flex; align-items: center; justify-content: center; min-width: 1.25rem; height: 1.2rem; padding: 0 0.28rem; border-radius: 0.4rem; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.02em; line-height: 1; color: #fff; background: var(--tone); }
+.cal-badge[data-tone="optional"], .cal-badge[data-tone="half"], .cal-badge[data-tone="sunday-job"] { color: #1c1500; }
+.cal-badge[data-tone="unmarked"] { background: transparent; color: var(--muted-foreground); border: 1px dashed var(--border-strong); }
+.dark .cal-badge:not([data-tone="unmarked"]) { color: #0c0d0c; }
+
+.cal-ot { display: inline-flex; align-items: center; height: 0.95rem; padding: 0 0.28rem; border-radius: 999px; font-size: 7.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--c-present); border: 1px solid color-mix(in oklab, var(--c-present) 55%, transparent); background: color-mix(in oklab, var(--c-present) 14%, var(--card)); }
+.cal-dot { display: inline-block; width: 6px; height: 6px; border-radius: 999px; background: var(--tone); }
+.cal-dots { display: inline-flex; flex-direction: column; gap: 2px; align-items: center; }
+.cal-dot[data-kind="late"] { background: var(--c-half); }
+.cal-dot[data-kind="manual"] { background: var(--c-leave); }
+
+/* tone → colour */
+[data-tone="work"] { --tone: var(--c-work); }
+[data-tone="sunday-off"] { --tone: var(--c-sunday-off); }
+[data-tone="weekly-off"] { --tone: var(--c-weekly-off); }
+[data-tone="sunday-job"] { --tone: var(--c-sunday-job); }
+[data-tone="planned-leave"] { --tone: var(--c-planned-leave); }
+[data-tone="working-override"] { --tone: var(--c-working-override); }
+[data-tone="national"] { --tone: var(--c-national); }
+[data-tone="gazetted"] { --tone: var(--c-gazetted); }
+[data-tone="optional"] { --tone: var(--c-optional); }
+[data-tone="company"] { --tone: var(--c-company); }
+[data-tone="custom"] { --tone: var(--c-custom); }
+[data-tone="present"] { --tone: var(--c-present); }
+[data-tone="half"] { --tone: var(--c-half); }
+[data-tone="absent"] { --tone: var(--c-absent); }
+[data-tone="leave"] { --tone: var(--c-leave); }
+[data-tone="missing"] { --tone: var(--c-missing); }
+[data-tone="unmarked"] { --tone: var(--c-unmarked); }
+[data-tone="shift-a"] { --tone: var(--c-shift-a); }
+[data-tone="shift-b"] { --tone: var(--c-shift-b); }
+[data-tone="shift-c"] { --tone: var(--c-shift-c); }
+
+/* month stats */
+.cal-stat { border-radius: 1rem; border: 1px solid var(--border); background: var(--card); padding: 0.55rem 0.4rem; text-align: center; box-shadow: var(--shadow-border); }
+.cal-stat strong { display: block; font-family: var(--font-mono); font-size: 1.15rem; font-variant-numeric: tabular-nums; line-height: 1.1; color: var(--tone, var(--foreground)); }
+.cal-stat span { display: block; margin-top: 2px; font-size: 9px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted-foreground); }
+
+/* holiday list rows */
+.cal-hol { display: flex; align-items: center; gap: 0.75rem; width: 100%; padding: 0.55rem 0.6rem; border-radius: 0.9rem; border: 1px solid var(--border); background: var(--card); text-align: left; transition: transform 140ms var(--ease-out), background 140ms var(--ease-out); }
+.cal-hol:active { transform: scale(0.985); }
+.cal-hol[data-active="true"] { border-color: var(--foreground); }
+.cal-hol-date { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 2.6rem; height: 2.6rem; border-radius: 0.7rem; background: var(--tone); color: #fff; font-family: var(--font-mono); line-height: 1; flex-shrink: 0; }
+.cal-hol-date strong { font-size: 1rem; }
+.cal-hol-date span { font-size: 8px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9; margin-top: 2px; }
+.cal-hol-date[data-tone="optional"] { color: #1c1500; }
+.dark .cal-hol-date { color: #0c0d0c; }
+.cal-hol[data-paid="false"] .cal-hol-date { background: transparent; color: var(--tone); border: 1.5px dashed var(--tone); }
+.cal-chip { display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 999px; padding: 0.12rem 0.5rem; font-size: 10px; font-weight: 700; letter-spacing: 0.02em; color: color-mix(in oklab, var(--tone) 75%, var(--foreground)); background: color-mix(in oklab, var(--tone) 15%, var(--card)); border: 1px solid color-mix(in oklab, var(--tone) 30%, transparent); }
+
+/* legend */
+.cal-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem 0.75rem; }
+.cal-legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 11px; color: var(--muted-foreground); }
+.cal-swatch { width: 1.35rem; height: 1.35rem; flex-shrink: 0; border-radius: 0.4rem; border: 1px solid color-mix(in oklab, var(--tone) 45%, var(--border)); background: color-mix(in oklab, var(--tone) 22%, var(--card)); display: inline-flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 800; color: color-mix(in oklab, var(--tone) 80%, var(--foreground)); }
+.cal-swatch[data-style="hatch"] { background-image: repeating-linear-gradient(135deg, color-mix(in oklab, var(--tone) 35%, transparent) 0 1.5px, transparent 1.5px 5px); background-color: color-mix(in oklab, var(--tone) 6%, var(--card)); }
+.cal-swatch[data-style="dashed"] { border-style: dashed; border-width: 1.5px; background: color-mix(in oklab, var(--tone) 6%, var(--card)); }
+
+/* month picker */
+.cal-month-btn { border-radius: 0.8rem; padding: 0.7rem 0; font-size: 0.85rem; font-weight: 600; border: 1px solid var(--border); background: var(--card); transition: transform 140ms var(--ease-out); }
+.cal-month-btn:active { transform: scale(0.95); }
+.cal-month-btn[data-active="true"] { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
+.cal-month-btn[data-current="true"]:not([data-active="true"]) { border-color: var(--foreground); }
+
+@media (min-width: 640px) { .cal-cell { aspect-ratio: 1 / 1.05; } }
+@media (max-width: 380px) {
+  .cal-grid, .cal-dow { gap: 3px; }
+  .cal-cell { padding: 0.2rem; min-height: 3.4rem; border-radius: 0.65rem; }
+  .cal-caption { font-size: 7px; }
+}
